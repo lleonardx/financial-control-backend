@@ -61,4 +61,4 @@ constructor(private readonly goalsService: GoalsService) {}
     remove(@Req() req: AuthRequest, @Param('id') id: string) {
       return this.goalsService.remove(req.user.userId, id);
     }
-  }
+}
