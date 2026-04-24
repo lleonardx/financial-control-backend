@@ -9,6 +9,7 @@ import { AccountsModule } from './accounts/accounts.module';
 import { CategoriesModule } from './categories/categories.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { GoalsModule } from './goals/goals.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 
 @Module({
@@ -29,7 +30,8 @@ import { GoalsModule } from './goals/goals.module';
     AccountsModule,
     CategoriesModule,
     TransactionsModule,
-    GoalsModule
+    GoalsModule,
+    DashboardModule
   ]
 })
 export class AppModule {}
