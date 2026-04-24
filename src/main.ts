@@ -1,39 +1,44 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+
+import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api/v1');
 
-  app.enableCors();
+  app.enableCors({
+    origin: true,
+    credentials: true
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
+      forbidNonWhitelisted: true,
       transform: true
     })
   );
 
-  // 🔥 SWAGGER
   const config = new DocumentBuilder()
     .setTitle('FinancialControl API')
-    .setDescription('API de controle financeiro')
-    .setVersion('1.0')
-    .addBearerAuth() // 🔐 JWT
+    .setDescription('API para controle financeiro pessoal')
+    .setVersion('1.0.0')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
 
   SwaggerModule.setup('docs', app, document);
 
-  await app.listen(3001);
+  const port = process.env.PORT || 3001;
 
-  console.log(`🚀 API: http://localhost:3001`);
-  console.log(`📘 Swagger: http://localhost:3001/docs`);
+  await app.listen(port);
+
+  console.log(`FinancialControl API running on http://localhost:${port}/api/v1`);
+  console.log(`Swagger running on http://localhost:${port}/docs`);
 }
 
 bootstrap();
